@@ -1,0 +1,33 @@
+def f(x):
+    return x**3 - x - 2
+
+
+def bisection(a, b, eps):
+    if f(a) * f(b) > 0:
+        raise ValueError("На концах отрезка функция имеет одинаковые знаки — корень не гарантирован.")
+
+    iteration = 0
+    while (b - a) / 2 > eps:
+        mid = (a + b) / 2
+        if f(a) * f(mid) < 0:
+            b = mid
+        else:
+            a = mid
+        iteration += 1
+
+    root = (a + b) / 2
+    return root, iteration
+
+
+if __name__ == "__main__":
+    a = 1.0
+    b = 2.0
+    eps = 0.0001
+
+    root, iterations = bisection(a, b, eps)
+
+    print(f"Отрезок: [{a}; {b}]")
+    print(f"Точность: {eps}")
+    print(f"Найденный корень: {root:.6f}")
+    print(f"Количество итераций: {iterations}")
+    print(f"Проверка: f(root) = {f(root):.8f}")
